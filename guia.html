@@ -168,7 +168,7 @@
     .contact-actions{margin-left:0}
     section{padding:48px 0 4px}
     .nav{gap:8px; min-height:60px; flex-wrap:nowrap; padding:8px 0}
-    .logo{font-size:19px}
+    .logo{font-size:19px; margin-left:auto}
     .nav-toggle{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); background:#fff; border:1px solid #CBD7E6; border-radius:12px; min-height:46px; padding:10px 10px; cursor:pointer; margin-left:0; white-space:nowrap}
     .nav-links{display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 28px -16px rgba(15,23,42,.25); flex-direction:column; align-items:stretch; gap:0; margin-left:0; padding:6px 20px 10px}
     .nav-links.open{display:flex}
@@ -191,6 +191,7 @@
 
 <header class="site">
   <div class="wrap nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰ Menú</button>
     <a class="logo" href="index.html">Nexus<span>Taller</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Secciones">
       <a href="index.html#flujo">Cómo se usa</a>
@@ -202,7 +203,6 @@
       <a href="index.html#preguntas">Preguntas</a>
       <a href="privacidad.html">Privacidad</a>
     </nav>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰ Menú</button>
     <a class="btn btn-primary" href="index.html#precio">Prueba gratis</a>
   </div>
 </header>
