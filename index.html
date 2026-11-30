@@ -100,7 +100,7 @@
       img{ max-width:100%; }
       a{ color:var(--blue); }
       .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
-      section{ scroll-margin-top:110px; }
+      section{ scroll-margin-top:150px; }
 
       /* ---------- Cintilla ---------- */
       .ribbon{
@@ -138,6 +138,7 @@
       }
       .nav-links a:hover{ background:var(--soft); color:var(--blue-dark); }
       .nav .btn{ margin-left:8px; }
+      .nav-toggle{ display:none; }
 
       /* ---------- Botones ---------- */
       .btn{
@@ -627,11 +628,14 @@
         body{ font-size:16px; }
         .section{ padding:70px 0; }
         .hero{ padding:56px 0 72px; }
-        .nav{ gap:12px; min-height:0; flex-wrap:wrap; padding:10px 0 6px; row-gap:4px; }
-        .nav-links{ display:flex; order:3; width:100%; margin-left:0; justify-content:space-between; }
-        .nav-links a{ flex:1; justify-content:center; padding:8px 6px; min-height:42px; font-size:15.5px; }
-        .nav .btn{ margin-left:auto; padding:11px 18px; min-height:46px; font-size:15.5px; }
-        section{ scroll-margin-top:132px; }
+        .nav{ gap:10px; min-height:60px; flex-wrap:nowrap; padding:8px 0; }
+        .nav-toggle{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:inherit; font-size:16px; font-weight:700; color:var(--ink); background:#fff; border:1px solid #CBD7E6; border-radius:12px; min-height:46px; padding:10px 14px; cursor:pointer; margin-left:auto; white-space:nowrap; }
+        .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 28px -16px rgba(15,23,42,.25); flex-direction:column; align-items:stretch; gap:0; margin-left:0; padding:6px 20px 10px; }
+        .nav-links.open{ display:flex; }
+        .nav-links a{ flex:none; justify-content:flex-start; padding:13px 4px; min-height:0; font-size:16.5px; border-bottom:1px solid var(--line); border-radius:0; }
+        .nav-links a:last-child{ border-bottom:none; }
+        .nav .btn{ margin-left:0; padding:11px 16px; min-height:46px; font-size:15.5px; }
+        section{ scroll-margin-top:170px; }
         .hero-ctas{ flex-direction:column; align-items:stretch; }
         .hero-ctas .btn{ width:100%; }
         .smart-slot{ max-width:none; width:100%; }
@@ -790,7 +794,7 @@
     <header class="site">
       <div class="wrap nav">
         <a class="logo" href="#inicio">Nexus<span>Taller</span></a>
-        <nav class="nav-links" aria-label="Secciones">
+        <nav class="nav-links" id="navLinks" aria-label="Secciones">
           <a href="#flujo">Cómo se usa</a>
           <a href="#funciones">Qué hace</a>
           <a href="#app-web">App web</a>
@@ -798,8 +802,9 @@
           <a href="#precio">Precio</a>
           <a href="#guia-pac">Guía PAC</a>
           <a href="#preguntas">Preguntas</a>
-          <a href="#privacidad">Privacidad</a>
+          <a href="privacidad.html">Privacidad</a>
         </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰ Menú</button>
         <a class="btn btn-primary" href="#precio">Prueba gratis</a>
       </div>
     </header>
@@ -811,7 +816,7 @@
           <p class="hero-text">Está hecho para los talleres que llevan su trabajo en papel: órdenes que se pierden, cuentas que no cuadran, clientes que llaman para preguntar por su carro.</p>
           <p class="hero-text">Queremos llegar a cada taller, pequeño o grande, y acompañar cada paso de su trabajo. Escuchamos a nuestros usuarios y mejoramos el sistema con cada necesidad que nos comparten.</p>
           <ul class="hero-points">
-            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>El total es el mismo en la ficha, en la lista y en el comprobante: si dice $1,300, son $1,300.</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>El total es el mismo en la ficha, en la lista y en el comprobante: si dice $1,508, son $1,508.</li>
             <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Envías al cliente un WhatsApp con el enlace de su carro. Él consulta si está en reparación o listo para entrega.</li>
             <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cada taller tiene su cuenta, con su contraseña. Nadie más ve tus órdenes.</li>
           </ul>
@@ -853,10 +858,12 @@
               <div class="order-rows">
                 <div><span>Servicio</span><span>$450.00</span></div>
                 <div><span>Mano de obra</span><span>$850.00</span></div>
+                <div><span>Subtotal</span><span>$1,300.00</span></div>
+                <div><span>IVA (16%)</span><span>$208.00</span></div>
               </div>
               <div class="order-total">
                 <span class="lbl">Total de la orden</span>
-                <span class="val">$1,300.00</span>
+                <span class="val">$1,508.00</span>
               </div>
             </div>
             <p class="hero-caption">Así se ve una orden real en NexusTaller.</p>
@@ -896,8 +903,16 @@
             </div>
             <div class="demo-foot">
               <div class="demo-total">
-                <div class="lbl">Total</div>
+                <div class="lbl">Subtotal</div>
                 <div class="val">$1,300.00</div>
+              </div>
+              <div class="demo-total">
+                <div class="lbl">IVA (16%)</div>
+                <div class="val">$208.00</div>
+              </div>
+              <div class="demo-total">
+                <div class="lbl">Total</div>
+                <div class="val">$1,508.00</div>
               </div>
             </div>
           </div>
@@ -1031,7 +1046,7 @@
           <a class="btn btn-amber" href="https://tallermecanicoapp-34ad1.web.app" target="_blank" rel="noopener">Entrar a la app web</a>
         </div>
       </div>
-      <p class="fineprint" style="margin-top:14px">Funciona en Chrome, Edge, Firefox y Safari. Necesitas conexión a internet: tus datos se guardan en la nube y se sincronizan entre tus dispositivos.</p>
+      <p class="fineprint" style="margin-top:14px">Funciona en Chrome, Edge, Firefox y Safari. La app web necesita conexión a internet: tus datos se guardan en la nube y se sincronizan entre tus dispositivos. En el celular, la app también funciona sin internet y sincroniza cuando vuelve la conexión.</p>
     </div>
   </section>
 <section class="section section-soft" id="precio">
@@ -1044,10 +1059,10 @@
         <div class="price-card">
           <div class="plan">Suscripción mensual</div>
           <div class="price-amount"><span class="num">$299</span><span class="per">MXN / mes</span></div>
-          <p class="iva">Precio por taller. Sin permanencia: cancelas cuando quieras. Precio de lanzamiento: 50% de descuento los primeros dos meses con el cupón LANZAMIENTO.</p><p>El pago se hace desde la app: en Mi suscripción se abre el navegador con el pago seguro de Stripe (tarjeta, Apple Pay o Google Pay). Con OXXO o SPEI el pago es manual cada mes.</p>
+          <p class="iva">Precio por taller. Sin permanencia: cancelas cuando quieras. Precio de lanzamiento: $149.50 al mes los dos primeros meses con el cupón LANZAMIENTO, después $299 al mes.</p><p>El pago se hace desde la app: en Mi suscripción se abre el navegador con el pago seguro de Stripe (tarjeta, Apple Pay o Google Pay). Con OXXO o SPEI el pago es manual cada mes.</p>
           <ul class="price-list">
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>30 días gratis</strong> desde que abres tu cuenta. No te pedimos tarjeta para la prueba.</span></li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Todo incluido: órdenes, cotizaciones, CFDI (el cálculo y el modo de prueba), PDF y avisos por WhatsApp.</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Todo incluido: órdenes, cotizaciones, CFDI en modo de prueba (cálculo y práctica del flujo, sin timbrado real todavía), PDF y avisos por WhatsApp.</span></li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>El pago se hace desde la app, con Stripe: tarjeta, Apple Pay, Google Pay, OXXO o SPEI.</span></li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Si un mes no pagas, tus datos se quedan guardados en tu cuenta.</span></li>
           </ul>
@@ -1100,8 +1115,8 @@
                   <label for="calcLost" style="margin:0">De cada 10 trabajos, ¿cuántos se pierden o se cobran mal?</label>
                   <span class="range-val" id="calcLostVal">1</span>
                 </div>
-                <input id="calcLost" type="range" aria-label="De cada 10 trabajos, cuántos se pierden o se cobran mal" min="0" max="5" step="1" value="1" />
-                <div class="range-scale"><span>0</span><span>5</span></div>
+                <input id="calcLost" type="range" aria-label="De cada 10 trabajos, cuántos se pierden o se cobran mal" min="0" max="10" step="1" value="1" />
+                <div class="range-scale"><span>0</span><span>10</span></div>
               </div>
             </div>
             <div class="calc-result" aria-live="polite">
@@ -1146,7 +1161,7 @@
     <div class="wrap">
       <div class="sec-head guide-intro">
         <h2>Cómo conectar tu PAC para timbrar facturas</h2>
-        <p>Para que tus facturas (CFDI) queden timbradas ante el SAT, tu taller conecta su propia cuenta de Facturapi en NexusTaller. Es una sola vez; estos son los pasos, en orden. NexusTaller solo actúa como intermediario entre tu taller y Facturapi: el timbrado es con tu RFC, tu certificado y tu cuenta.</p>
+        <p>Para que tus facturas (CFDI) queden timbradas ante el SAT, tu taller conecta su propia cuenta de Facturapi en NexusTaller. Es una sola vez; estos son los pasos, en orden. Esta guía es la preparación: hoy la app trabaja en modo de prueba y el timbrado real se activa cuando tu PAC esté conectado y las pruebas pasen. NexusTaller solo actúa como intermediario entre tu taller y Facturapi: el timbrado es con tu RFC, tu certificado y tu cuenta.</p>
       </div>
 
       <div class="guide-grid">
@@ -1255,7 +1270,7 @@
       </details>
           <details class="faq-item">
         <summary>¿Con la app puedo sacar su factura (CFDI) al cliente?</summary>
-        <div class="faq-a"><p>El módulo de CFDI toma la orden y calcula el total exacto: subtotal, IVA y total. Si cambias un precio, todo se recalcula. Por ahora trabaja en modo de prueba: dejas el cálculo listo y practicas todo el flujo antes de timbrar con tu proveedor de facturación.</p></div>
+        <div class="faq-a"><p>El módulo de CFDI toma la orden y calcula el total exacto: subtotal, IVA y total. Si cambias un precio, todo se recalcula. Por ahora trabaja en modo de prueba: dejas el cálculo listo y practicas todo el flujo antes de timbrar. El timbrado real se activa cuando conectes tu PAC y pasen las pruebas.</p></div>
       </details>
           <details class="faq-item">
         <summary>¿Cómo se entera mi cliente de cómo va su carro?</summary>
@@ -1279,7 +1294,7 @@
       </details>
           <details class="faq-item">
         <summary>¿Necesito internet para usar la app?</summary>
-        <div class="faq-a"><p>Sí. La app guarda tu información en la nube para que esté disponible en el celular y en la computadora. Sin conexión, los cambios no se sincronizan.</p></div>
+        <div class="faq-a"><p>Depende de dónde la uses. En el celular, la app funciona sin internet para órdenes, clientes e inventario, y sincroniza sola cuando vuelve la conexión. La app web sí necesita internet, porque tus datos se guardan en la nube. El primer inicio de sesión, el pago y el timbrado de CFDI sí necesitan internet.</p></div>
       </details>
           <details class="faq-item">
         <summary>¿La app sirve para motos, bicicletas o diésel?</summary>
@@ -1297,10 +1312,7 @@
         <summary>¿A qué correo les escribo si ocupo ayuda?</summary>
         <div class="faq-a"><p>Todo va al correo de la app: <a href="mailto:nexustaller.app@gmail.com">nexustaller.app@gmail.com</a>. Pruebas gratis, dudas de la suscripción, preguntas de facturación y temas de privacidad: todo se atiende desde ahí. Es también el correo que aparece en la información de nexustaller.com.</p></div>
       </details>
-          <details class="faq-item">
-    <summary>¿La app funciona sin internet?</summary>    
-    <div class="faq-a"><p>Sí. Puedes ver y registrar órdenes, clientes e inventario sin conexión; los cambios se sincronizan solos cuando el teléfono vuelve a tener internet. El primer inicio de sesión, el pago y el timbrado de CFDI sí necesitan internet.</p></div>    
-  </details>
+          
           <p class="faq-empty" id="faqEmpty" hidden>Ninguna pregunta coincide con tu búsqueda.</p>
         </div>
       </div>
@@ -1338,9 +1350,9 @@
             </div>
           </details>
           <details class="faq-item">
-            <summary>Seguridad, cuánto tiempo se guardan y tus derechos</summary>
+            <summary>Seguridad y tus derechos</summary>
             <div class="faq-a">
-              <p>Entras con tu cuenta y tu contraseña, y los datos de cada taller están aislados de los demás. Tus datos se quedan guardados en tu cuenta.</p>
+              <p>Entras con tu cuenta y tu contraseña, y los datos de cada taller están aislados de los demás. Tus datos se quedan guardados en tu cuenta mientras exista.</p>
               <p>Si quieres corregir o borrar los datos de tu taller, escríbenos a <a href="mailto:nexustaller.app@gmail.com">nexustaller.app@gmail.com</a>. Atendemos tu petición y te confirmamos por ese mismo correo.</p>
             </div>
           </details>
@@ -1397,7 +1409,7 @@
               <li><a href="guia.html">Guía de uso</a></li>
               <li><a href="#precio">Precio</a></li>
               <li><a href="#guia-pac">Guía PAC</a></li>
-              <li><a href="#privacidad">Privacidad</a></li>
+              <li><a href="privacidad.html">Privacidad</a></li>
               <li><a href="#contacto">Contacto</a></li>
             </ul>
           </div>
@@ -1741,6 +1753,11 @@
             return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
           });
         }
+        function fmtKm(v) {
+          var d = String(v == null ? "" : v).replace(/\D/g, "");
+          if (!d) return "";
+          return Number(d).toLocaleString("en-US") + " km";
+        }
         function renderData() {
           document.getElementById("qpShopName").textContent = quoteData.shop.trim() || "Tu taller";
           var contact = [quoteData.phone.trim(), quoteData.email.trim(), quoteData.address.trim()].filter(function (v) { return v !== ""; }).join(" · ");
@@ -1750,7 +1767,7 @@
           var clientLine = quoteData.client.trim() ? "Cliente: " + quoteData.client.trim() : "";
           if (quoteData.clientPhone.trim()) clientLine += (clientLine ? " · " : "Cliente: ") + quoteData.clientPhone.trim();
           document.getElementById("qpClientLine").textContent = clientLine;
-          var vehParts = [quoteData.vehicle.trim(), quoteData.year.trim(), quoteData.plates.trim() ? "Placas " + quoteData.plates.trim() : "", quoteData.km.trim() ? quoteData.km.trim() : ""].filter(function (v) { return v !== ""; });
+          var vehParts = [quoteData.vehicle.trim(), quoteData.year.trim(), quoteData.plates.trim() ? "Placas " + quoteData.plates.trim() : "", fmtKm(quoteData.km)].filter(function (v) { return v !== ""; });
           document.getElementById("qpVehicleLine").textContent = vehParts.join(" · ");
           var notesEl = document.getElementById("qpNotesLine");
           notesEl.textContent = quoteData.notes.trim() ? "Notas: " + quoteData.notes.trim() : "";
@@ -2157,7 +2174,7 @@
           /* ===== Caja de cliente y vehículo ===== */
           var cName = quoteData.client.trim(), cPhone = quoteData.clientPhone.trim();
           var vName = quoteData.vehicle.trim();
-          var vDet = [quoteData.year.trim(), quoteData.plates.trim() ? "Placas " + quoteData.plates.trim() : "", quoteData.km.trim() ? "Km: " + quoteData.km.trim() : ""].filter(Boolean).join("  ·  ");
+          var vDet = [quoteData.year.trim(), quoteData.plates.trim() ? "Placas " + quoteData.plates.trim() : "", fmtKm(quoteData.km)].filter(Boolean).join("  ·  ");
           var leftLines = [cName || "Sin cliente registrado"];
           if (cPhone) leftLines.push(cPhone);
           var rightLines = [vName || "Sin vehículo registrado"];
@@ -2321,16 +2338,19 @@
           try { return !!navigator.canShare({ files: [lastPdfFile] }); } catch (e) { return false; }
         }
         function sharePdfFile() {
-          if (!canSharePdfFile() || !navigator.share) return false;
-          navigator.share({ files: [lastPdfFile], title: "Cotización NexusTaller" }).catch(function () {
-            /* El usuario cerró el menú de compartir: puede reabrirlo con el mismo botón. */
+          if (!canSharePdfFile() || !navigator.share) return Promise.resolve(false);
+          return navigator.share({ files: [lastPdfFile], title: "Cotización NexusTaller" }).then(function () {
+            return true;
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return true; /* El usuario cerró el menú: puede reabrirlo con el mismo botón. */
+            pdfNote.textContent = "No se pudo abrir el menú de compartir en este dispositivo. Usa «Descargar PDF» para obtener tu cotización.";
+            return false;
           });
-          return true;
         }
         sharePdfBtn.addEventListener("click", function () {
-          if (!sharePdfFile()) {
-            pdfNote.textContent = "No se pudo abrir el menú de compartir en este dispositivo. Usa «Descargar PDF» para obtener tu cotización.";
-          }
+          sharePdfFile().then(function (ok) {
+            if (!ok) pdfNote.textContent = "No se pudo abrir el menú de compartir en este dispositivo. Usa «Descargar PDF» para obtener tu cotización.";
+          });
         });
         pdfBtn.addEventListener("click", function () {
           pdfNote.textContent = pdfNoteText;
@@ -2352,7 +2372,8 @@
                reabrir el menú cuando haga falta. */
             pdfReady.hidden = false;
             sharePdfBtn.hidden = !canSharePdfFile();
-            if (isIOSDevice() && sharePdfFile()) {
+            if (isIOSDevice() && canSharePdfFile()) {
+              sharePdfFile();
               pdfNote.textContent = "Tu PDF está listo y se abrió el menú de compartir: elige «Guardar en Archivos» o la app que quieras. Si cerraste el menú, toca «Compartir / Guardar PDF» para abrirlo otra vez.";
             } else {
               var a = document.createElement("a");
@@ -2500,5 +2521,24 @@
     } else { fallback(); }
   });
     </script>
+<script>
+(function(){
+  var btn=document.querySelector('.nav-toggle');
+  var nav=document.getElementById('navLinks');
+  if(!btn||!nav) return;
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.setAttribute('aria-label', open?'Cerrar menú':'Abrir menú');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.closest('a')){
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Abrir menú');
+    }
+  });
+})();
+</script>
   </body>
 </html>
