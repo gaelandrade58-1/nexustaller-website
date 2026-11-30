@@ -87,6 +87,17 @@
     box-shadow:0 8px 20px -10px rgba(37,99,235,.55);
   }
   .nav-cta:hover{background:var(--blue-dark); color:#fff !important}
+  /* ---------- encabezado unificado (igual que index.html) ---------- */
+  header.site{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:28px; min-height:68px}
+  .logo{font-size:21px; font-weight:800; letter-spacing:-.02em; color:var(--ink); text-decoration:none; white-space:nowrap}
+  .logo span{color:var(--blue)}
+  .nav-links{display:flex; gap:6px; margin-left:auto}
+  .nav-links a{color:var(--ink); text-decoration:none; font-weight:600; font-size:16px; padding:10px 14px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center}
+  .nav-links a:hover{background:var(--soft); color:var(--blue-dark)}
+  .nav .btn{margin-left:8px}
+  .btn-primary{background:var(--blue); color:#fff; box-shadow:0 8px 20px -10px rgba(37,99,235,.55)}
+  .btn-primary:hover{background:var(--blue-dark); color:#fff}
   .nav-toggle{display:none}
 
   /* ---------- botones ---------- */
@@ -156,17 +167,14 @@
     .guide-note{padding:18px}
     .contact-actions{margin-left:0}
     section{padding:48px 0 4px}
-    .topbar-in{gap:8px; flex-wrap:nowrap; padding:8px 0}
-    .brand{margin-right:0}
-    .brand-mark{display:none}
-    .brand-name{font-size:20px}
-    .brand small{display:none}
+    .nav{gap:8px; min-height:60px; flex-wrap:nowrap; padding:8px 0}
+    .logo{font-size:19px}
     .nav-toggle{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); background:#fff; border:1px solid #CBD7E6; border-radius:12px; min-height:46px; padding:10px 10px; cursor:pointer; margin-left:0; white-space:nowrap}
-    .navlinks{display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 28px -16px rgba(15,23,42,.25); flex-direction:column; align-items:stretch; gap:0; padding:6px 20px 10px}
-    .navlinks.open{display:flex}
-    .navlinks a{flex:none; justify-content:flex-start; padding:13px 4px; min-height:0; font-size:16.5px; border-bottom:1px solid var(--line); border-radius:0}
-    .navlinks a:last-child{border-bottom:none}
-    .nav-cta{margin-left:auto; padding:11px 10px; min-height:46px; font-size:15px}
+    .nav-links{display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 28px -16px rgba(15,23,42,.25); flex-direction:column; align-items:stretch; gap:0; margin-left:0; padding:6px 20px 10px}
+    .nav-links.open{display:flex}
+    .nav-links a{flex:none; justify-content:flex-start; padding:13px 4px; min-height:0; font-size:16.5px; border-bottom:1px solid var(--line); border-radius:0}
+    .nav-links a:last-child{border-bottom:none}
+    .nav .btn{margin-left:auto; padding:11px 12px; min-height:46px; font-size:15px}
     .contact-band{padding:22px}
     section{scroll-margin-top:170px}
   }
@@ -181,18 +189,10 @@
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="index.html" aria-label="NexusTaller, inicio">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
-      </span>
-      <span>
-        <span class="brand-name">NEXUS<em>TALLER</em></span>
-        <small>App para talleres mecánicos · <b>nexustaller.com</b></small>
-      </span>
-    </a>
-    <nav class="navlinks" id="navLinks" aria-label="Secciones">
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Nexus<span>Taller</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Secciones">
       <a href="index.html#flujo">Cómo se usa</a>
       <a href="index.html#funciones">Qué hace</a>
       <a href="index.html#app-web">App web</a>
@@ -203,7 +203,7 @@
       <a href="privacidad.html">Privacidad</a>
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰ Menú</button>
-    <a class="nav-cta" href="index.html#precio">Prueba gratis</a>
+    <a class="btn btn-primary" href="index.html#precio">Prueba gratis</a>
   </div>
 </header>
 
